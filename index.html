@@ -1,10 +1,10 @@
-
 <!DOCTYPE html>
 <html lang="fr">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Tableau des numéros</title>
+<title>Tableau des numéros - Haguenau</title>
+
 <style>
 :root{
   color-scheme:dark;
@@ -14,69 +14,59 @@
   --action:#1f4fd1;
   --gris:#434d5a;
   --orange:#ffa01f;
-  --vert:#178a4c
+  --vert:#178a4c;
 }
-*{
-  box-sizing:border-box;
-  margin:0;
-  font-family:system-ui,sans-serif
-}
+*{box-sizing:border-box;margin:0;font-family:system-ui,sans-serif}
 body{
   background:var(--fond);
   color:var(--texte);
   padding:16px;
-  padding-bottom:155px;
+  padding-bottom:105px;
   max-width:640px;
-  margin:auto
+  margin:auto;
 }
-h1{font-size:1.5rem}
-#etat{
-  font-size:.9rem;
-  margin:4px 0 8px
-}
+h1{font-size:1.5rem;margin-bottom:4px}
+#etat{font-size:.9rem;margin:4px 0 12px}
 #tout{
   width:100%;
   margin-bottom:12px;
   min-height:48px;
   background:#c62828;
   border-color:#c62828;
-  color:#fff;
-  font-weight:600
+  color:white;
+  font-weight:600;
 }
 #compteurs{
   display:grid;
   grid-template-columns:repeat(4,1fr);
   gap:8px;
-  margin-bottom:12px
+  margin-bottom:12px;
 }
 #compteurs div{
   background:var(--carte);
   border-radius:10px;
-  padding:8px;
+  padding:8px 3px;
   text-align:center;
-  border-top:6px solid var(--c,var(--texte))
+  border-top:5px solid var(--c,var(--texte));
+  font-size:.85rem;
 }
-#compteurs b{
-  display:block;
-  font-size:1.6rem
-}
-input,button{
-  font-size:1.15rem;
-  min-height:52px;
-  border-radius:10px;
+#compteurs b{display:block;font-size:1.5rem}
+input,button,select,textarea{
+  font-size:1rem;
+  min-height:45px;
+  border-radius:9px;
   border:2px solid var(--gris);
-  padding:0 14px
+  padding:8px 12px;
 }
-input{
-  flex:1;
-  min-width:140px;
+input,select,textarea{
   background:var(--carte);
-  color:var(--texte)
+  color:var(--texte);
+  width:100%;
 }
 button{
   cursor:pointer;
   background:var(--carte);
-  color:var(--texte)
+  color:var(--texte);
 }
 button:disabled{opacity:.5}
 #form{
@@ -86,74 +76,126 @@ button:disabled{opacity:.5}
   right:0;
   z-index:1000;
   display:flex;
-  flex-direction:column;
+  flex-direction:row;
   gap:8px;
-  margin:0 auto;
-  padding:12px 16px calc(12px + env(safe-area-inset-bottom));
+  margin:auto;
+  padding:10px 12px calc(10px + env(safe-area-inset-bottom));
   width:100%;
   max-width:640px;
   background:var(--fond);
-  border-top:1px solid var(--gris)
+  border-top:1px solid var(--gris);
 }
-#form input{
-  width:100%;
-  min-width:0;
-  flex-basis:auto
-}
+#form input{flex:1;min-width:0}
 #form button{
-  width:100%;
+  flex:0 0 32%;
   background:var(--action);
   border-color:var(--action);
-  color:#fff;
-  font-weight:600
+  color:white;
+  font-weight:600;
 }
-#message{
-  min-height:1.4em;
-  color:#ff8a80;
-  margin-bottom:8px
-}
+#message{min-height:1.4em;color:#ff8a80;margin-bottom:8px}
 #message.ok{color:#6ee7a0}
 #grille{
   display:grid;
-  grid-template-columns:repeat(auto-fill,minmax(130px,1fr));
-  gap:10px
+  grid-template-columns:1fr;
+  gap:10px;
 }
 .case{
+  background:var(--carte);
+  border-radius:12px;
+  padding:10px;
   display:flex;
   flex-direction:column;
-  gap:2px
+  gap:8px;
+}
+.entete-case{
+  display:flex;
+  align-items:center;
+  gap:8px;
 }
 .num{
-  min-height:72px;
+  flex:1;
+  min-height:65px;
   font-size:1.8rem;
   font-weight:700;
   font-variant-numeric:tabular-nums;
   border:0;
   background:var(--gris);
-  color:var(--texte)
+  color:white;
 }
 .num span{
   display:block;
   font-size:.75rem;
-  font-weight:400
+  font-weight:400;
 }
-.e1{
-  background:var(--orange);
-  color:#17212b
-}
-.e2{
-  background:var(--vert);
-  color:#fff
+.e1{background:var(--orange);color:#17212b}
+.e2{background:var(--vert);color:white}
+.details-btn{
+  min-height:48px;
+  padding:8px 12px;
+  background:#303b49;
+  font-weight:600;
 }
 .suppr{
-  min-height:40px;
-  font-size:.9rem;
+  min-height:38px;
+  font-size:.85rem;
   background:none;
   border:0;
-  color:#a9b4c0
+  color:#a9b4c0;
+}
+.panneau{
+  display:none;
+  border-top:1px solid var(--gris);
+  padding-top:10px;
+  gap:10px;
+}
+.panneau.ouvert{display:flex;flex-direction:column}
+.panneau h3{font-size:1rem}
+.ligne-ajout{
+  display:flex;
+  gap:8px;
+}
+.ligne-ajout select{flex:1;min-width:0}
+.ligne-ajout input{width:75px;flex:none}
+.ajout-produit{
+  background:var(--action);
+  border-color:var(--action);
+  color:white;
+  font-weight:600;
+}
+.produit{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:8px;
+  padding:9px;
+  background:#303b49;
+  border-radius:8px;
+}
+.produit-info{flex:1;min-width:0}
+.produit-nom{font-weight:600;overflow-wrap:anywhere}
+.produit-quantite{font-size:.85rem;color:#c4ced9}
+.suppr-produit{
+  min-height:35px;
+  padding:5px 10px;
+  color:#ff8a80;
+  border:1px solid #774444;
+}
+textarea{min-height:75px;resize:vertical}
+.sauver{
+  background:#303b49;
+  width:100%;
+}
+.vide{font-size:.85rem;color:#a9b4c0}
+@media(max-width:380px){
+  #compteurs div{font-size:.75rem}
+  #compteurs b{font-size:1.3rem}
+  #form button{flex-basis:34%}
+  .ligne-ajout input{width:65px}
 }
 </style>
 </head>
+
 <body>
 
 <h1>Tableau des numéros</h1>
@@ -169,13 +211,12 @@ button:disabled{opacity:.5}
 </section>
 
 <p id="message" role="alert"></p>
-
 <section id="grille"></section>
 
 <form id="form" novalidate>
   <input id="saisie" inputmode="numeric" maxlength="5"
     autocomplete="off" placeholder="4 ou 5 chiffres" aria-label="Numéro">
-  <button id="ajouter" disabled>Ajouter un numéro</button>
+  <button id="ajouter" disabled>Ajouter</button>
 </form>
 
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
@@ -193,131 +234,299 @@ const firebaseConfig = {
 };
 
 const $ = id => document.getElementById(id);
-const NOMS = ["Gris", "Orange", "Vert"];
+const NOMS = ["Gris","Orange","Vert"];
 
-const dire = (texte, ok) => {
-  $("message").textContent = texte;
-  $("message").className = ok ? "ok" : "";
+const GROUPES = {
+  "Cancal": [
+    "Cancal n°1 - 12","Cancal n°1 - 24","Cancal n°1 - 48",
+    "Cancal n°2 - 12","Cancal n°2 - 24","Cancal n°2 - 48",
+    "Cancal n°3 - 12","Cancal n°3 - 24","Cancal n°3 - 48"
+  ],
+  "Huîtres": [
+    "Fine de Claire Marennes-Oléron Label Rouge - 12",
+    "Fine de Claire Marennes-Oléron Label Rouge - 24",
+    "Fine de Claire Marennes-Oléron Label Rouge - 48",
+    "Sentinelle - 12","Sentinelle - 24","Sentinelle - 48"
+  ],
+  "Plateaux": [
+    "Plateau Cap d’hag",
+    "Plateau Bretagne",
+    "Plateau crustacé",
+    "Plateau apéro marin",
+    "Plateau mer du Nord",
+    "Plateau maki"
+  ],
+  "Assiettes": [
+    "Assiette plancha",
+    "Assiette fondu",
+    "Assiette festive",
+    "Assiette apéro"
+  ],
+  "Autres produits": [
+    "Saumon belle vue",
+    "Saumon en croûte",
+    "Ceviche de dorade",
+    "Quenelle de brochet",
+    "Bouchée à la reine",
+    "Demi-homard belle vue",
+    "Ballotine de lotte foie gras",
+    "Papillote 3 poissons",
+    "Médaillon de lotte aux morilles"
+  ]
+};
+
+const dire = (texte,ok=false) => {
+  $("message").textContent=texte;
+  $("message").className=ok?"ok":"";
 };
 
 const echec = () => dire(
   "Action refusée. Vérifiez la connexion et les règles de la base."
 );
 
-function demarrer() {
-  if (!window.firebase) {
-    $("etat").textContent = "Non configurée";
+function creer(tag,classe,texte){
+  const el=document.createElement(tag);
+  if(classe) el.className=classe;
+  if(texte!==undefined) el.textContent=texte;
+  return el;
+}
+
+function demarrer(){
+  if(!window.firebase){
+    $("etat").textContent="Non configurée";
     dire("Firebase n’a pas pu se charger. Vérifiez internet.");
     return;
   }
 
   firebase.initializeApp(firebaseConfig);
-  const db = firebase.database();
-  const base = db.ref("numeros");
+  const db=firebase.database();
+  const base=db.ref("numeros");
+  const ouverts=new Set();
 
-  const supprimer = async (num, question) => {
-    if (!confirm(question)) return;
-    try {
-      await (num ? base.child(num) : base).remove();
-      dire(
-        num
-          ? "Le numéro " + num + " a été supprimé."
-          : "Tous les numéros ont été supprimés.",
-        true
-      );
-    } catch {
-      echec();
-    }
-  };
+  function supprimer(num,question){
+    if(!confirm(question))return;
+    const cible=num?base.child(num):base;
+    cible.remove().then(()=>{
+      dire(num
+        ?"Le numéro "+num+" a été supprimé."
+        :"Tous les numéros ont été supprimés.",true);
+    }).catch(echec);
+  }
 
-  $("tout").onclick = () => supprimer(
-    null,
-    "Voulez-vous vraiment supprimer tous les numéros ?"
+  $("tout").onclick=()=>supprimer(
+    null,"Voulez-vous vraiment supprimer tous les numéros ?"
   );
 
-  db.ref(".info/connected").on("value", s => {
-    $("etat").textContent = s.val()
-      ? "🟢 En direct"
-      : "🔴 Hors ligne : reconnexion…";
+  db.ref(".info/connected").on("value",s=>{
+    $("etat").textContent=s.val()
+      ?"🟢 En direct"
+      :"🔴 Hors ligne : reconnexion…";
   });
 
-  base.on("value", snap => {
-    const liste = [];
+  function construireProduits(num,details,panneau){
+    const titre=creer("h3","","Produits et quantités");
+    panneau.append(titre);
 
-    snap.forEach(e => {
-      liste.push({ num: e.key, ...e.val() });
+    const select=creer("select");
+    select.setAttribute("aria-label","Choisir un produit");
+
+    const debut=creer("option","","Choisir un produit");
+    debut.value="";
+    select.append(debut);
+
+    Object.entries(GROUPES).forEach(([categorie,produits])=>{
+      const groupe=document.createElement("optgroup");
+      groupe.label=categorie;
+      produits.forEach(nom=>{
+        const option=creer("option","",nom);
+        option.value=nom;
+        groupe.append(option);
+      });
+      select.append(groupe);
     });
 
-    liste.sort((a, b) => a.t - b.t);
+    const quantite=creer("input");
+    quantite.type="number";
+    quantite.min="1";
+    quantite.step="1";
+    quantite.value="1";
+    quantite.setAttribute("aria-label","Quantité");
 
-    const total = [0, 0, 0];
+    const ligne=creer("div","ligne-ajout");
+    ligne.append(select,quantite);
+
+    const ajouter=creer("button","ajout-produit","Ajouter");
+    ajouter.type="button";
+    ajouter.onclick=async()=>{
+      const nom=select.value;
+      const qte=parseInt(quantite.value,10);
+
+      if(!nom)return dire("Choisissez un produit.");
+      if(!Number.isInteger(qte)||qte<1)
+        return dire("Indiquez une quantité valide.");
+
+      try{
+        await base.child(num).child("details/produits").push({
+          nom:nom,
+          quantite:qte
+        });
+        select.value="";
+        quantite.value="1";
+        dire("Produit ajouté.",true);
+      }catch{echec();}
+    };
+
+    panneau.append(ligne,ajouter);
+
+    const liste=creer("div");
+    liste.style.display="flex";
+    liste.style.flexDirection="column";
+    liste.style.gap="6px";
+
+    const produits=details?.produits||{};
+    const entrees=Object.entries(produits);
+
+    if(!entrees.length){
+      liste.append(creer("p","vide","Aucun produit ajouté."));
+    }
+
+    entrees.forEach(([id,p])=>{
+      const ligneProduit=creer("div","produit");
+      const info=creer("div","produit-info");
+      info.append(
+        creer("div","produit-nom",p.nom||"Produit"),
+        creer("div","produit-quantite","Quantité : "+(p.quantite||1))
+      );
+
+      const retirer=creer("button","suppr-produit","Retirer");
+      retirer.type="button";
+      retirer.onclick=()=>{
+        if(confirm("Retirer "+(p.nom||"ce produit")+" ?")){
+          base.child(num).child("details/produits/"+id)
+            .remove().catch(echec);
+        }
+      };
+
+      ligneProduit.append(info,retirer);
+      liste.append(ligneProduit);
+    });
+
+    panneau.append(liste);
+
+    panneau.append(creer("h3","","Remarques"));
+
+    const remarque=creer("textarea");
+    remarque.placeholder="Écrire une remarque pour ce numéro…";
+    remarque.value=details?.remarque||"";
+    remarque.maxLength=2000;
+
+    const sauver=creer("button","sauver","Enregistrer la remarque");
+    sauver.type="button";
+    sauver.onclick=()=>{
+      base.child(num).child("details/remarque")
+        .set(remarque.value)
+        .then(()=>dire("Remarque enregistrée.",true))
+        .catch(echec);
+    };
+
+    panneau.append(remarque,sauver);
+  }
+
+  function afficher(liste){
+    const total=[0,0,0];
 
     $("grille").replaceChildren(
-      ...liste.map(({ num, c }) => {
+      ...liste.map(({num,...data})=>{
+        const c=Number.isInteger(data.c)?data.c:0;
         total[c]++;
 
-        const caseDiv = document.createElement("div");
-        caseDiv.className = "case";
+        const carte=creer("div","case");
+        const entete=creer("div","entete-case");
 
-        const bouton = document.createElement("button");
-        bouton.className = "num e" + c;
+        const bouton=creer("button","num e"+c);
+        bouton.append(document.createTextNode(num));
+        bouton.append(creer("span","",NOMS[c]));
+        bouton.type="button";
+        bouton.title="Appuyer pour changer la couleur";
 
-        const libelle = document.createElement("span");
-        libelle.textContent = NOMS[c];
-
-        bouton.append(num, libelle);
-
-        bouton.onclick = () => base.child(num + "/c")
-          .transaction(v =>
-            v === null ? v : (v + 1) % 3
+        bouton.onclick=()=>{
+          base.child(num).child("c").transaction(v=>
+            v===null?0:(v+1)%3
           ).catch(echec);
+        };
 
-        const suppr = document.createElement("button");
-        suppr.className = "suppr";
-        suppr.textContent = "Supprimer";
+        const detailsBtn=creer("button","details-btn",
+          ouverts.has(num)?"Fermer":"Détails");
+        detailsBtn.type="button";
 
-        suppr.onclick = () => supprimer(
-          num,
-          "Supprimer le numéro " + num + " pour tout le monde ?"
+        const panneau=creer("div",
+          "panneau"+(ouverts.has(num)?" ouvert":""));
+
+        detailsBtn.onclick=()=>{
+          if(ouverts.has(num)){
+            ouverts.delete(num);
+            panneau.classList.remove("ouvert");
+            detailsBtn.textContent="Détails";
+          }else{
+            ouverts.add(num);
+            panneau.classList.add("ouvert");
+            detailsBtn.textContent="Fermer";
+          }
+        };
+
+        entete.append(bouton,detailsBtn);
+        carte.append(entete);
+
+        construireProduits(num,data.details,panneau);
+        carte.append(panneau);
+
+        const suppr=creer("button","suppr","Supprimer ce numéro");
+        suppr.type="button";
+        suppr.onclick=()=>supprimer(
+          num,"Supprimer le numéro "+num+" pour tout le monde ?"
         );
 
-        caseDiv.append(bouton, suppr);
-        return caseDiv;
+        carte.append(suppr);
+        return carte;
       })
     );
 
-    $("n-tous").textContent = liste.length;
-    total.forEach((n, i) => {
-      $("n" + i).textContent = n;
+    $("n-tous").textContent=liste.length;
+    total.forEach((n,i)=>$("n"+i).textContent=n);
+    $("ajouter").disabled=false;
+    $("tout").disabled=!liste.length;
+  }
+
+  base.on("value",snap=>{
+    const liste=[];
+    snap.forEach(e=>{
+      liste.push({num:e.key,...(e.val()||{})});
     });
+    liste.sort((a,b)=>(a.t||0)-(b.t||0));
+    afficher(liste);
+  },echec);
 
-    $("ajouter").disabled = false;
-    $("tout").disabled = !liste.length;
-  }, echec);
-
-  $("form").onsubmit = async ev => {
+  $("form").onsubmit=async ev=>{
     ev.preventDefault();
+    const num=$("saisie").value.trim();
 
-    const num = $("saisie").value.trim();
-
-    if (!/^[0-9]{4,5}$/.test(num)) {
+    if(!/^[0-9]{4,5}$/.test(num)){
       return dire("Entrez exactement 4 ou 5 chiffres.");
     }
 
     dire("");
-    $("saisie").value = "";
-
-    try {
-      const r = await base.child(num).transaction(v =>
-        v === null ? { c: 0, t: Date.now() } : undefined
+    try{
+      const r=await base.child(num).transaction(v=>
+        v===null?{c:0,t:Date.now()}:undefined
       );
 
-      if (!r.committed) {
-        dire("Le numéro " + num + " est déjà dans le tableau.");
+      if(!r.committed){
+        dire("Le numéro "+num+" est déjà dans le tableau.");
+      }else{
+        $("saisie").value="";
+        dire("Numéro ajouté.",true);
       }
-    } catch {
-      echec();
-    }
+    }catch{echec();}
   };
 }
 
